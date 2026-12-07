@@ -163,6 +163,11 @@ Configure connections in **Integrations**, then choose which personas, sites, an
 - **OpenCode, browser-use & Stagehand** — Check access and help recover sessions from plain-English instructions. Requires OpenCode, the project dependencies, and an OpenAI API key with available credit, as described above.
 - **Browser providers** — Reuse sessions in local Chrome, Browserbase, Browser Use Cloud, Kernel, Anchor Browser, Browserless, or an existing compatible browser. Local use requires Chrome or Docker; cloud use requires the provider's account and API key (plus a project ID for Browserbase); existing browsers need a reachable CDP endpoint. See [browser setup](docs/providers.md).
 
+Use this only for legitimate purposes please. Personal data archiving, legal evidence collection, digital library stuff, personal AI agent you're driving, etc.
+
+Nothing in this tool will help you post from multiple bot accounts, it's only designed for passive capture from existing accounts you own and take accountability for, and it's deliberately not performance optimized for handling large numbers of accounts.
+
+ALL ArchiveBox tools and plugins are strictly read-only. Don't make the internet suck for everyone.
 
 ---
 
