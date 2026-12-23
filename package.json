@@ -2,7 +2,7 @@
   "name": "browser-session-autohealer",
   "private": true,
   "dependencies": {
-    "@browserbasehq/stagehand": "3.7.3"
+    "@browserbasehq/stagehand": "4.5.0"
   },
   "overrides": {
     "undici": "6.29.1",
