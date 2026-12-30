@@ -14,7 +14,7 @@ from app.core.storage import data_root
 
 def test_linkedin_binding_and_real_secret_delivery(tmp_path):
     cfg = config.load()
-    assert cfg['onepassword']['vault'] == os.environ['ACCOUNT_CHECKER_TEST_VAULT']
+    assert cfg['onepassword']['vault'] == os.environ['BROWSER_SESSION_AUTOHEALER_TEST_VAULT']
     assert sources.status(cfg, 'onepassword') == 'Connected'
     for check_id in (9, 10):
         check = Check.query.get(id=check_id)
@@ -26,7 +26,7 @@ def test_linkedin_binding_and_real_secret_delivery(tmp_path):
         assert set(binding['fields']) == {'username', 'password'}
         for purpose in ('username', 'password'):
             assert binding['fields'][purpose]['reference'] == (
-                f"op://{os.environ['ACCOUNT_CHECKER_TEST_VAULT']}/{os.environ['ACCOUNT_CHECKER_TEST_ITEM']}/{purpose}"
+                f"op://{os.environ['BROWSER_SESSION_AUTOHEALER_TEST_VAULT']}/{os.environ['BROWSER_SESSION_AUTOHEALER_TEST_ITEM']}/{purpose}"
             )
     broker = Broker(cfg, binding, tmp_path)
     for purpose in ('username', 'password'):
@@ -47,7 +47,7 @@ def test_linkedin_binding_and_real_secret_delivery(tmp_path):
 
 
 def test_linkedin_recovery_uses_real_mcp_and_fresh_verification():
-    run_id = int(os.environ['ACCOUNT_CHECKER_ONEPASSWORD_RUN'])
+    run_id = int(os.environ['BROWSER_SESSION_AUTOHEALER_ONEPASSWORD_RUN'])
     run = Run.query.get(id=run_id)
     assert run.scope == 'linkedin.com' and run.runtime['recovery']['check_id'] == 11
     assert run.tip and not run.issues and not run.promoted

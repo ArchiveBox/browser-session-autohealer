@@ -27,7 +27,7 @@ PII, canvas text, QR codes, cross-origin frames, and transformed values may rema
 visible. The browser and destination site necessarily receive the credential.
 
 Bindings contain references and routing rules, not passwords. They live in
-`~/.config/account-checker/recovery.json`. One-time messages are matched by source,
+`~/.config/browser-session-autohealer/recovery.json`. One-time messages are matched by source,
 freshness, sender, recipient, and subject/conversation. Ambiguous matches stop;
 consumed message identities have keyed local replay receipts. Remote IMAP uses
 TLS and requires the receiving mailserver's trusted DKIM authentication result.
@@ -63,13 +63,13 @@ uv run python bin/setup_test_mail.py
 uv run pytest tests/test_secret_broker.py tests/test_local_browser_shutdown.py -q
 uv run python bin/test_login_recovery.py
 # After the worker finishes recovery and its automatically queued access check:
-ACCOUNT_CHECKER_RECOVERY_RUN=<printed-run-id> uv run pytest tests/test_login_recovery.py -q
+BROWSER_SESSION_AUTOHEALER_RECOVERY_RUN=<printed-run-id> uv run pytest tests/test_login_recovery.py -q
 ```
 
 The mailbox uses docker-mailserver 15.1.0 on loopback SMTP **54025** and IMAP
 **54143**, with a generated encrypted local password. The E2E command expects
 this installation's **Test researcher** persona, **Local test browser** host
-connection, `researcher@account-checker.test` app user, and local workspace check.
+connection, `researcher@browser-session-autohealer.test` app user, and local workspace check.
 It rotates only that disposable app user's password, sends it through real
 SMTP, and starts recovery from the persona's original empty checkpoint. The
 test uses the actual app login; there is no simulated login server or canned

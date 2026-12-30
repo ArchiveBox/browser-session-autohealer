@@ -83,7 +83,7 @@ def test_real_interactive_session_checks_final_state_and_is_adopted(app_session)
     assert not run.runtime['interactive_ready']
     assert app_session.get(f'/runs/{run.id}/browser-status').json()['ready'] is False
     response = app_session.post(f'/runs/{run.id}/browser', json={'operation': 'select'},
-                                headers={'X-Account-Checker': 'browser-control'})
+                                headers={'X-Browser-Session-Autohealer': 'browser-control'})
     assert response.status_code == 409
     data = graph(run.persona)
     session = next(s for s in data['sessions'] if s['run'] == run)

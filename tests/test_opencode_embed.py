@@ -78,12 +78,12 @@ def test_real_terminal_websocket(app_session):
             pytest.fail("Cross-origin anonymous WebSocket was accepted")
         cookie = "; ".join(f"{key}={value}" for key, value in app_session.cookies.items())
         with connect(url, origin=ORIGIN, additional_headers={"Cookie": cookie}, proxy=None) as ws:
-            ws.send("account-checker-websocket-ok\n")
+            ws.send("browser-session-autohealer-websocket-ok\n")
             output = ""
-            while "account-checker-websocket-ok" not in output:
+            while "browser-session-autohealer-websocket-ok" not in output:
                 payload = ws.recv(timeout=10)
                 output += payload.decode() if isinstance(payload, bytes) else payload
-            assert "account-checker-websocket-ok" in output
+            assert "browser-session-autohealer-websocket-ok" in output
     finally:
         removed = app_session.delete(endpoint, params=params, headers=headers)
         assert removed.status_code == 200

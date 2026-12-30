@@ -152,6 +152,6 @@ class Migration(migrations.Migration):
             atomic=False,
         ),
         migrations.RunSQL(
-            sql="CREATE FUNCTION account_checker_append_only() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Check history is append-only'; END $$;\nCREATE TRIGGER check_event_append_only BEFORE UPDATE OR DELETE ON core_checkevent FOR EACH ROW EXECUTE FUNCTION account_checker_append_only();\nCREATE TRIGGER check_type_append_only BEFORE UPDATE OR DELETE ON core_checktype FOR EACH ROW EXECUTE FUNCTION account_checker_append_only();\nCREATE TRIGGER check_step_append_only BEFORE UPDATE OR DELETE ON core_checkrunstep FOR EACH ROW EXECUTE FUNCTION account_checker_append_only();",
+            sql="CREATE FUNCTION browser_session_autohealer_append_only() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Check history is append-only'; END $$;\nCREATE TRIGGER check_event_append_only BEFORE UPDATE OR DELETE ON core_checkevent FOR EACH ROW EXECUTE FUNCTION browser_session_autohealer_append_only();\nCREATE TRIGGER check_type_append_only BEFORE UPDATE OR DELETE ON core_checktype FOR EACH ROW EXECUTE FUNCTION browser_session_autohealer_append_only();\nCREATE TRIGGER check_step_append_only BEFORE UPDATE OR DELETE ON core_checkrunstep FOR EACH ROW EXECUTE FUNCTION browser_session_autohealer_append_only();",
         ),
     )

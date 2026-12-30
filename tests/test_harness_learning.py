@@ -7,7 +7,7 @@ from app.core.services import restore_agent_helpers
 
 
 def test_agent_repairs_and_replays_its_versioned_helper(tmp_path):
-    run = Run.query.get(id=int(os.environ.get('ACCOUNT_CHECKER_LEARNING_RUN', '77')))
+    run = Run.query.get(id=int(os.environ.get('BROWSER_SESSION_AUTOHEALER_LEARNING_RUN', '77')))
     result = CheckRun.query.get(run=run, check_id=9)
     steps = list(CheckRunStep.query.filter(check_run=result).order_by('position'))
     attempts = [s for s in steps if s.inputs.get('helper_code')]

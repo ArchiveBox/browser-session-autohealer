@@ -55,7 +55,7 @@ class BrowserView(Base):
                 "selected": (work / "active-target").read_text() if (work / "active-target").exists() else ""}
 
     def post(self):
-        if self.request.headers.get("X-Account-Checker") != "browser-control":
+        if self.request.headers.get("X-Browser-Session-Autohealer") != "browser-control":
             raise ForbiddenError403()
         run = Run.query.get(id=self.url_kwargs["id"])
         if run.runtime.get("external") or not run.runtime.get("interactive") or run.checked_in_at:

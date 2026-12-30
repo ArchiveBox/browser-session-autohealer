@@ -18,9 +18,9 @@ def init():
 
     from .models import Provider, Site
 
-    if not User.query.filter(email="local@account-checker.test").exists():
+    if not User.query.filter(email="local@browser-session-autohealer.test").exists():
         User.query.create(
-            email="local@account-checker.test",
+            email="local@browser-session-autohealer.test",
             password=(Path(settings.APP_CONFIG_DIR) / "admin-password").read_text(),
             is_admin=True,
         )
@@ -38,7 +38,7 @@ def init():
     ]:
         Site.query.get_or_create(domain=domain)
     click.echo(
-        "Initialized. Local login: local@account-checker.test; password is in the private config directory."
+        "Initialized. Local login: local@browser-session-autohealer.test; password is in the private config directory."
     )
 
 

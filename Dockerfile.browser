@@ -6,8 +6,8 @@ RUN cc -shared -fPIC -O2 -Wall -Wextra -Werror /src/chrome_cpu_guard.c -ldl -o /
 
 FROM ${ABX_DL_IMAGE}
 # Same browser binary, flags, and chrome_utils.js as abx-dl, plus the harness and CPU guard.
-COPY --from=cpu-guard /chrome_cpu_guard.so /opt/account-checker/lib/chrome_cpu_guard.so
-ENV ACCOUNT_CHECKER_CPU_GUARD=/opt/account-checker/lib/chrome_cpu_guard.so
-ENV UV_TOOL_DIR=/opt/account-checker/tools UV_TOOL_BIN_DIR=/opt/account-checker/bin
+COPY --from=cpu-guard /chrome_cpu_guard.so /opt/browser-session-autohealer/lib/chrome_cpu_guard.so
+ENV BROWSER_SESSION_AUTOHEALER_CPU_GUARD=/opt/browser-session-autohealer/lib/chrome_cpu_guard.so
+ENV UV_TOOL_DIR=/opt/browser-session-autohealer/tools UV_TOOL_BIN_DIR=/opt/browser-session-autohealer/bin
 RUN uv tool install --python /venv/bin/python browser-harness==0.1.13
-ENV PATH="/opt/account-checker/bin:${PATH}" BH_TELEMETRY=0 BH_TAB_MARKER=0 BU_AUTOSPAWN=""
+ENV PATH="/opt/browser-session-autohealer/bin:${PATH}" BH_TELEMETRY=0 BH_TAB_MARKER=0 BU_AUTOSPAWN=""

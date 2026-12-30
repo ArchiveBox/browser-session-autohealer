@@ -16,8 +16,8 @@ from plain.runtime import settings
 from app.core import storage
 from app.core.models import CheckRun, Leader, Run
 
-SUCCESS_IDS = [int(value) for value in os.environ["ACCOUNT_CHECKER_SUCCESS_RUNS"].split(",")]
-BLOCKED_ID = int(os.environ["ACCOUNT_CHECKER_BLOCKED_RUN"])
+SUCCESS_IDS = [int(value) for value in os.environ["BROWSER_SESSION_AUTOHEALER_SUCCESS_RUNS"].split(",")]
+BLOCKED_ID = int(os.environ["BROWSER_SESSION_AUTOHEALER_BLOCKED_RUN"])
 
 
 @pytest.fixture
@@ -48,7 +48,7 @@ def test_real_signed_in_check_and_roundtrip(api, run_id):
     for observation in observations:
         assert observation.passed and observation.state == "accessible"
         assert observation.classification["model"] == "openai/gpt-6.1-sol"
-        assert observation.evidence["identity"] == os.environ["ACCOUNT_CHECKER_EXPECTED_IDENTITY"]
+        assert observation.evidence["identity"] == os.environ["BROWSER_SESSION_AUTOHEALER_EXPECTED_IDENTITY"]
         assert observation.evidence["issues"] == []
         assert all(c["passed"] and c["evidence"] for c in observation.evidence["checks"])
         assert observation.evidence["programs"]

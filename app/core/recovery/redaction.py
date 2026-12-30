@@ -11,7 +11,7 @@ from cryptography.fernet import Fernet
 
 
 def cipher():
-    root = Path(os.environ.get("ACCOUNT_CHECKER_CONFIG", "~/.config/account-checker")).expanduser()
+    root = Path(os.environ.get("BROWSER_SESSION_AUTOHEALER_CONFIG", "~/.config/browser-session-autohealer")).expanduser()
     return Fernet((root / "snapshot-key").read_bytes())
 
 
@@ -65,8 +65,8 @@ def redact(text, values):
 # navigate any site. Canvas, QR images, cross-origin frames, and unknown PII can
 # still be visible; do not claim comprehensive screenshot anonymization.
 MASK_JS = r"""(values) => {
-  document.getElementById('__account_checker_masks')?.remove();
-  const layer = document.createElement('div'); layer.id = '__account_checker_masks';
+  document.getElementById('__browser_session_autohealer_masks')?.remove();
+  const layer = document.createElement('div'); layer.id = '__browser_session_autohealer_masks';
   layer.setAttribute('aria-hidden','true');
   layer.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:2147483647';
   function mask(r) {
@@ -101,5 +101,5 @@ def capture_screenshot(*args, **kwargs):
         js({expression!r})
         return _ac_capture_screenshot(*args, **kwargs)
     finally:
-        js("document.getElementById('__account_checker_masks')?.remove()")
+        js("document.getElementById('__browser_session_autohealer_masks')?.remove()")
 """

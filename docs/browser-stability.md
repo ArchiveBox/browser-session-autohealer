@@ -41,7 +41,7 @@ latest two real Local X sessions: every browser program, screenshot, final
 result, issue list, live frames and native crash log must be clean.
 
 ```sh
-docker build -f Dockerfile.browser -t account-checker-browser:dev .
+docker build -f Dockerfile.browser -t browser-session-autohealer-browser:dev .
 uv run pytest tests/test_chrome_cpu_guard.py tests/test_browser_stability.py -q
 ```
 

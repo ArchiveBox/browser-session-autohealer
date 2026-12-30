@@ -47,7 +47,7 @@ def test_autoconfigured_provider_solves_real_captcha():
             script = r"""
 const fs=require('fs');
 const v=JSON.parse(fs.readFileSync(0,'utf8'));
-const chrome=require(process.env.ACCOUNT_CHECKER_CHROME_HELPER);
+const chrome=require(process.env.BROWSER_SESSION_AUTOHEALER_CHROME_HELPER);
 (async()=>{
  const browser=await chrome.connectToBrowserEndpoint(chrome.resolvePuppeteerModule(),v.cdp,{defaultViewport:null});
  try {

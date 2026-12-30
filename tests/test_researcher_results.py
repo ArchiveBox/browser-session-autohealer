@@ -8,10 +8,10 @@ from app.compare import ValueHistory
 from app.core import health, storage
 from app.core.models import Checkpoint, CheckRun, Run
 
-BASE = os.environ["ACCOUNT_CHECKER_COMPARE_BASE"]
-HEAD = os.environ["ACCOUNT_CHECKER_COMPARE_HEAD"]
+BASE = os.environ["BROWSER_SESSION_AUTOHEALER_COMPARE_BASE"]
+HEAD = os.environ["BROWSER_SESSION_AUTOHEALER_COMPARE_HEAD"]
 COMPARE = f"/compare?base={BASE}&head={HEAD}"
-DIAGNOSTIC = os.environ["ACCOUNT_CHECKER_PRIVATE_DIAGNOSTIC"]
+DIAGNOSTIC = os.environ["BROWSER_SESSION_AUTOHEALER_PRIVATE_DIAGNOSTIC"]
 
 
 class VisibleText(HTMLParser):

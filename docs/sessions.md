@@ -178,7 +178,7 @@ that session. No unique IP constraint or IP-to-provider/geolocation dictionary i
 Repeated observations of the same IP within one session form one row at
 check-in. Later sessions get new rows and fresh geolocation snapshots.
 
-GeoLite2 City downloads automatically on startup into `ACCOUNT_CHECKER_DATA/geoip`,
+GeoLite2 City downloads automatically on startup into `BROWSER_SESSION_AUTOHEALER_DATA/geoip`,
 using the [P3TERX public mirror](https://github.com/P3TERX/GeoLite.mmdb) of MaxMind's
 database. No key is needed. The maintenance worker checks daily; downloads are
 size/checksum verified and validated as City MMDBs before atomic replacement.

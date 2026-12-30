@@ -68,7 +68,7 @@ const chrome = require(v.helper);
 })().catch(e=>{console.error(e.name);process.exitCode=1});
 """
             _, _, env, _ = host_browser_invocation('alive', run)
-            document = {**request, 'helper': env['ACCOUNT_CHECKER_CHROME_HELPER']}
+            document = {**request, 'helper': env['BROWSER_SESSION_AUTOHEALER_CHROME_HELPER']}
             direct = subprocess.run(['node', '-e', script], input=json.dumps(document), text=True, capture_output=True, timeout=30, check=False, env=env)
             assert direct.returncode == 0, direct.stderr
             actual = json.loads(direct.stdout.strip().splitlines()[-1])

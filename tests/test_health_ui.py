@@ -13,7 +13,7 @@ def browser_session():
         response = client.post(
             "/login",
             data={
-                "email": "local@account-checker.test",
+                "email": "local@browser-session-autohealer.test",
                 "password": (Path(settings.APP_CONFIG_DIR) / "admin-password").read_text(),
             },
             headers={"Origin": "http://127.0.0.1:8421"},

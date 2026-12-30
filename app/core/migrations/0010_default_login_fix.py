@@ -4,7 +4,7 @@ from plain.postgres import migrations
 def seed(models, schema_editor):
     FixType = models.get_model('core', 'FixType')
     FixType.query.get_or_create(key='restore-login', defaults={
-        'name': 'Restore login', 'domain': '*', 'author': 'account-checker',
+        'name': 'Restore login', 'domain': '*', 'author': 'browser-session-autohealer',
         'prompt': 'Restore this account’s sign-in at the configured login page using the available credential placeholders. '
                   'If it is already signed in, confirm access without signing out. '
                   'Use browser-harness to inspect each step and save a final screenshot. '

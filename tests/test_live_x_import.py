@@ -9,7 +9,7 @@ from app.core.site_scope import matches
 
 
 def test_x_import_preserves_unselected_sites():
-    checkpoint = Checkpoint.query.get(digest=os.environ['ACCOUNT_CHECKER_IMPORT_CHECKPOINT'])
+    checkpoint = Checkpoint.query.get(digest=os.environ['BROWSER_SESSION_AUTOHEALER_IMPORT_CHECKPOINT'])
     before, after = storage.read_state(checkpoint.parent), storage.read_state(checkpoint.digest)
 
     def unselected_digest(state):

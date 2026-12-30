@@ -6,11 +6,11 @@ import subprocess
 
 def test_guard_only_masks_sme_on_cpus_without_sve():
     result = subprocess.run(
-        ["docker", "run", "--rm", "--entrypoint", "uv", "account-checker-browser:dev",
+        ["docker", "run", "--rm", "--entrypoint", "uv", "browser-session-autohealer-browser:dev",
          "run", "--no-project", "--python", "/venv/bin/python", "python", "-c", """
 import ctypes, json, os, platform
 native = ctypes.CDLL(None).getauxval
-guard = ctypes.CDLL(os.environ['ACCOUNT_CHECKER_CPU_GUARD']).getauxval
+guard = ctypes.CDLL(os.environ['BROWSER_SESSION_AUTOHEALER_CPU_GUARD']).getauxval
 for fn in (native, guard):
     fn.argtypes = [ctypes.c_ulong]
     fn.restype = ctypes.c_ulong

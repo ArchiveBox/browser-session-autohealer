@@ -13,7 +13,7 @@ setup()
 from app.core.recovery import config, sources
 from app.core.storage import cipher, data_root, private_dir
 
-name = "account-checker-mail-test"
+name = "browser-session-autohealer-mail-test"
 image = "ghcr.io/docker-mailserver/docker-mailserver:15.1.0"
 cfg = config.load()
 if cfg.get("imap") and not cfg["imap"].get("local_test"):
@@ -35,7 +35,7 @@ if not accounts.exists():
         input=password + "\n", text=True, capture_output=True, check=True,
     )
     with os.fdopen(os.open(accounts, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "w") as f:
-        f.write("researcher@account-checker.test|{SHA512-CRYPT}" + result.stdout.strip() + "\n")
+        f.write("researcher@browser-session-autohealer.test|{SHA512-CRYPT}" + result.stdout.strip() + "\n")
 (settings / "postfix-main.cf").write_text(
     "smtpd_peername_lookup = no\npostscreen_greet_wait = 1s\npostscreen_dnsbl_sites =\n"
     "smtpd_sender_restrictions = reject_non_fqdn_sender\n"
@@ -51,7 +51,7 @@ if existing.returncode == 0:
     subprocess.run(["docker", "start", name], capture_output=True, check=True)
 else:
     command = [
-        "docker", "run", "-d", "--name", name, "--hostname", "mail.account-checker.test",
+        "docker", "run", "-d", "--name", name, "--hostname", "mail.browser-session-autohealer.test",
         "-p", "127.0.0.1:54025:25", "-p", "127.0.0.1:54143:143",
         "--mount", f"type=bind,src={settings},dst=/tmp/docker-mailserver",
     ]
@@ -63,7 +63,7 @@ else:
     subprocess.run(command + ["-e", "SSL_TYPE=", image], capture_output=True, check=True)
 cfg["imap"] = {
     "local_test": True, "host": "127.0.0.1", "port": 54143,
-    "username": "researcher@account-checker.test", "mailbox": "INBOX",
+    "username": "researcher@browser-session-autohealer.test", "mailbox": "INBOX",
 }
 config.save(cfg)
 deadline = time.monotonic() + 60

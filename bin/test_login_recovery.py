@@ -20,7 +20,7 @@ from app.core.storage import read_state
 from app.users.models import User
 
 account = Account.query.get(persona__name="Test researcher", site__domain="127.0.0.1")
-assert account.username == "researcher@account-checker.test"
+assert account.username == "researcher@browser-session-autohealer.test"
 provider = Provider.query.get(name="Local test browser")
 assert provider.kind == "local" and provider.config["runtime"] == "host"
 cfg = config.load()
@@ -36,7 +36,7 @@ base = Checkpoint.query.filter(persona=account.persona, parent="").get()
 assert read_state(base.digest).get("cookies") == [], "Test must begin without existing cookies"
 run = queue(account, provider.id, "Real local email and Stagehand recovery test", base_digest=base.digest)
 message = EmailMessage()
-message["From"] = "security@account-checker.test"
+message["From"] = "security@browser-session-autohealer.test"
 message["To"] = account.username
 message["Subject"] = subject
 message.set_content("Login password: " + password + "\nDisposable local test credential.")

@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 project = Path(__file__).resolve().parents[1]
 load_dotenv(project / ".env")
-config = Path(os.environ.get("ACCOUNT_CHECKER_CONFIG", "~/.config/account-checker")).expanduser()
+config = Path(os.environ.get("BROWSER_SESSION_AUTOHEALER_CONFIG", "~/.config/browser-session-autohealer")).expanduser()
 config.mkdir(parents=True, exist_ok=True, mode=0o700)
 config.chmod(0o700)
 
@@ -29,19 +29,19 @@ for name in ["secret-key", "admin-password", "api-token", "opencode-password"]:
     write_once(name, secrets.token_urlsafe(36))
 write_once("snapshot-key", Fernet.generate_key().decode())
 password = write_once("database-password", secrets.token_urlsafe(36))
-if "ACCOUNT_CHECKER_DATABASE_URL" not in os.environ:
+if "BROWSER_SESSION_AUTOHEALER_DATABASE_URL" not in os.environ:
     write_once(
-        "database-url", f"postgresql://account_checker:{password}@127.0.0.1:54429/account_checker"
+        "database-url", f"postgresql://browser_session_autohealer:{password}@127.0.0.1:54429/browser_session_autohealer"
     )
     exists = (
         subprocess.run(
-            ["docker", "inspect", "account-checker-postgres"], capture_output=True, check=False
+            ["docker", "inspect", "browser-session-autohealer-postgres"], capture_output=True, check=False
         ).returncode
         == 0
     )
     if exists:
         subprocess.run(
-            ["docker", "start", "account-checker-postgres"], check=True, capture_output=True
+            ["docker", "start", "browser-session-autohealer-postgres"], check=True, capture_output=True
         )
     else:
         subprocess.run(
@@ -50,17 +50,17 @@ if "ACCOUNT_CHECKER_DATABASE_URL" not in os.environ:
                 "run",
                 "-d",
                 "--name",
-                "account-checker-postgres",
+                "browser-session-autohealer-postgres",
                 "-p",
                 "127.0.0.1:54429:5432",
                 "-e",
-                "POSTGRES_USER=account_checker",
+                "POSTGRES_USER=browser_session_autohealer",
                 "-e",
-                "POSTGRES_DB=account_checker",
+                "POSTGRES_DB=browser_session_autohealer",
                 "-e",
                 "POSTGRES_PASSWORD",
                 "-v",
-                "account-checker-postgres:/var/lib/postgresql",
+                "browser-session-autohealer-postgres:/var/lib/postgresql",
                 "postgres:18-alpine",
             ],
             check=True,
@@ -68,7 +68,7 @@ if "ACCOUNT_CHECKER_DATABASE_URL" not in os.environ:
             env={**os.environ, "POSTGRES_PASSWORD": password},
         )
 subprocess.run(
-    ["docker", "build", "-f", "Dockerfile.browser", "-t", "account-checker-browser:dev", "."],
+    ["docker", "build", "-f", "Dockerfile.browser", "-t", "browser-session-autohealer-browser:dev", "."],
     cwd=project,
     check=True,
 )

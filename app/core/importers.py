@@ -37,7 +37,7 @@ def import_portable(persona, state, actor, source, *, sites, coverage=None):
 def capture_cdp(endpoint, sites):
     # Use the same provisioned Chrome helper, without creating a run or browser.
     root = Path(__file__).resolve().parents[3]
-    env = {**os.environ, "ACCOUNT_CHECKER_CHROME_HELPER": str(root / "abx-plugins/abx_plugins/plugins/chrome/chrome_utils.js"),
+    env = {**os.environ, "BROWSER_SESSION_AUTOHEALER_CHROME_HELPER": str(root / "abx-plugins/abx_plugins/plugins/chrome/chrome_utils.js"),
            "NODE_MODULES_DIR": str(Path.home() / ".config/abx/lib/npm/node_modules")}
     result = subprocess.run(["node", str(Path(__file__).with_name("browser.cjs"))],
         input=json.dumps({"action": "capture", "cdp": endpoint, "sites": normalize_sites(sites)}),

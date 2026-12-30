@@ -37,7 +37,7 @@ def browser_invocation(action, run, **payload):
 def host_browser_invocation(action, run, **payload):
     root = Path(__file__).resolve().parents[3]
     helper = os.environ.get(
-        "ACCOUNT_CHECKER_CHROME_HELPER",
+        "BROWSER_SESSION_AUTOHEALER_CHROME_HELPER",
         str(root / "abx-plugins/abx_plugins/plugins/chrome/chrome_utils.js"),
     )
     modules = os.environ.get(
@@ -46,7 +46,7 @@ def host_browser_invocation(action, run, **payload):
     work = storage.private_dir(storage.data_root() / "runs" / str(run.id))
     env = {
         **os.environ,
-        "ACCOUNT_CHECKER_CHROME_HELPER": helper,
+        "BROWSER_SESSION_AUTOHEALER_CHROME_HELPER": helper,
         "NODE_MODULES_DIR": modules,
         "PERSONAS_DIR": str(work / "personas"),
         "ACTIVE_PERSONA": "working",
@@ -292,7 +292,7 @@ class Local(CDPAdapter):
                 "exec",
                 "-i",
                 "-e",
-                "ACCOUNT_CHECKER_CHROME_HELPER=/venv/lib/python3.13/site-packages/abx_plugins/plugins/chrome/chrome_utils.js",
+                "BROWSER_SESSION_AUTOHEALER_CHROME_HELPER=/venv/lib/python3.13/site-packages/abx_plugins/plugins/chrome/chrome_utils.js",
                 "-e",
                 "NODE_MODULES_DIR=/opt/archivebox/lib/pnpm/packages/chrome/node_modules",
                 "-e",
@@ -301,7 +301,7 @@ class Local(CDPAdapter):
                 "PERSONAS_DIR=/run/personas",
                 "-e",
                 "ACTIVE_PERSONA=working",
-                f"account-checker-run-{run.id}",
+                f"browser-session-autohealer-run-{run.id}",
                 "node",
                 "/driver/browser.cjs",
             ]
@@ -332,7 +332,7 @@ class Local(CDPAdapter):
         from .twocaptcha import prepare_local
         prepare_local(run, work)
         if provider_config(run).get("runtime") == "docker":
-            name = f"account-checker-run-{run.id}"
+            name = f"browser-session-autohealer-run-{run.id}"
             image = provider_config(run).get("image", "archivebox/abx-dl:1.12.278")
             subprocess.run(
                 [
@@ -347,7 +347,7 @@ class Local(CDPAdapter):
                     "--mount",
                     f"type=bind,src={Path(__file__).parent},dst=/driver,readonly",
                     "--mount",
-                    f"type=bind,src={Path(__file__).resolve().parents[2] / 'node_modules'},dst=/account-checker/node_modules,readonly",
+                    f"type=bind,src={Path(__file__).resolve().parents[2] / 'node_modules'},dst=/browser-session-autohealer/node_modules,readonly",
                     "--entrypoint",
                     "sleep",
                     image,

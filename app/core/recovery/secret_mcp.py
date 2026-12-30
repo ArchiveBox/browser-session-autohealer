@@ -43,7 +43,7 @@ def stagehand(context, directory, action, **payload):
             "exec",
             "-i",
             "-e",
-            "ACCOUNT_CHECKER_STAGEHAND_MODULE=file:///account-checker/node_modules/@browserbasehq/stagehand/dist/esm/index.js",
+            "BROWSER_SESSION_AUTOHEALER_STAGEHAND_MODULE=file:///browser-session-autohealer/node_modules/@browserbasehq/stagehand/dist/esm/index.js",
             context["container"],
             "node",
             "/driver/recovery/stagehand.mjs",
@@ -62,9 +62,9 @@ def stagehand(context, directory, action, **payload):
     )
     # Read only the explicit result envelope, never forward package logs or stderr.
     lines = [
-        line.removeprefix("ACCOUNT_CHECKER_RESULT=")
+        line.removeprefix("BROWSER_SESSION_AUTOHEALER_RESULT=")
         for line in result.stdout.splitlines()
-        if line.startswith("ACCOUNT_CHECKER_RESULT=")
+        if line.startswith("BROWSER_SESSION_AUTOHEALER_RESULT=")
     ]
     if result.returncode or not lines:
         raise Unavailable("Stagehand browser action is unavailable")

@@ -10,7 +10,7 @@ from app.core.storage import data_root, read_state
 
 
 def test_real_email_login_and_fresh_browser_verification():
-    recovery = Run.query.get(id=int(os.environ["ACCOUNT_CHECKER_RECOVERY_RUN"]))
+    recovery = Run.query.get(id=int(os.environ["BROWSER_SESSION_AUTOHEALER_RECOVERY_RUN"]))
     assert recovery.runtime["provider_kind"] == "local"
     assert recovery.persona.name == "Test researcher"
     assert recovery.checked_in_at and recovery.tip and not recovery.issues
@@ -36,7 +36,7 @@ def test_real_email_login_and_fresh_browser_verification():
 
 
 def test_recovery_artifacts_and_inference_hide_known_secret_values():
-    run_id = int(os.environ["ACCOUNT_CHECKER_RECOVERY_RUN"])
+    run_id = int(os.environ["BROWSER_SESSION_AUTOHEALER_RECOVERY_RUN"])
     directory = data_root() / "runs" / str(run_id)
     values = list(read(directory).values())
     assert values, "Real email retrieval must have delivered a secret locally"

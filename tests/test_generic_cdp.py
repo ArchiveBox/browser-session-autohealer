@@ -33,7 +33,7 @@ def observe(run, work):
     _, document, env, _ = browser_invocation("environment", run)
     script = r"""
 const fs=require('node:fs'), crypto=require('node:crypto');
-const chrome=require(process.env.ACCOUNT_CHECKER_CHROME_HELPER);
+const chrome=require(process.env.BROWSER_SESSION_AUTOHEALER_CHROME_HELPER);
 const input=JSON.parse(fs.readFileSync(0,'utf8'));
 (async()=>{
   const browser=await chrome.connectToBrowserEndpoint(chrome.resolvePuppeteerModule(),input.cdp,{defaultViewport:null});

@@ -3,7 +3,7 @@ import { strictActionSchema } from '../stagehand_schema.mjs';
 let raw = '';
 for await (const chunk of process.stdin) raw += chunk;
 const input = JSON.parse(raw);
-const {Stagehand} = await import(process.env.ACCOUNT_CHECKER_STAGEHAND_MODULE || '@browserbasehq/stagehand');
+const {Stagehand} = await import(process.env.BROWSER_SESSION_AUTOHEALER_STAGEHAND_MODULE || '@browserbasehq/stagehand');
 const sensitive = [...Object.values(input.knownValues || {}), input.apiKey, input.cdp].filter(Boolean).flatMap(v => [v, encodeURIComponent(v)]).sort((a,b) => b.length-a.length);
 const privacy = {inferenceRequests:0, knownSecretMatchesAfterRedaction:0};
 const strictSecrets = new Set(Object.entries(input.knownValues || {}).filter(([key]) => !key.startsWith('fact:')).map(([,value]) => value));
@@ -35,7 +35,7 @@ const stagehand = new Stagehand({env:'LOCAL', localBrowserLaunchOptions:{cdpUrl:
     },
   }}, disableAPI:true, serverCache:false, logInferenceToFile:false, disablePino:true,
   logger:()=>{}, verbose:0, selfHeal:false, keepAlive:true});
-const emit = result => process.stdout.write('\nACCOUNT_CHECKER_RESULT='+JSON.stringify(redact({...result, privacy}))+'\n');
+const emit = result => process.stdout.write('\nBROWSER_SESSION_AUTOHEALER_RESULT='+JSON.stringify(redact({...result, privacy}))+'\n');
 try {
   await stagehand.init();
   const page = stagehand.context.pages().find(p => p.targetId() === input.target_id);
@@ -68,7 +68,7 @@ try {
     }, {selector:input.selector});
     // Private subprocess envelope consumed only by the local broker. Never
     // returned verbatim to MCP, model prompts, action logs or browser-harness.
-    process.stdout.write('\nACCOUNT_CHECKER_RESULT='+JSON.stringify({status:'captured', private_value:value})+'\n');
+    process.stdout.write('\nBROWSER_SESSION_AUTOHEALER_RESULT='+JSON.stringify({status:'captured', private_value:value})+'\n');
   }
   else if (input.action === 'link') {
     if (!input.origins.includes(new URL(input.url).origin)) throw new Error('unapproved verification destination');

@@ -3,7 +3,7 @@
 Current checkout/check-in policy and history design: [checkpoint history](checkpoint-history.md).
 This supersedes the earlier unconditional last-ended leader and generic sync UI.
 
-The [interactive mockup](../design/account-checker-ui.html) is an HTML fragment
+The [interactive mockup](../design/browser-session-autohealer-ui.html) is an HTML fragment
 for the conversation's preview runtime. It contains sample state, local UI
 interactions, and light/dark responsive styling. It does not connect to any
 accounts, browsers, vaults, inboxes, or providers. The data and observations are

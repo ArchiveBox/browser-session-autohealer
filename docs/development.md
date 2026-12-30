@@ -13,8 +13,8 @@ Tailwind. It uses OpenCode with **OpenAI `gpt-6.1-sol`** and browser-use's
 ## Run locally
 
 Requires `uv`, Docker, Node, and `opencode` on PATH. Runtime data and credentials
-live outside this checkout, in `~/.local/share/account-checker` and
-`~/.config/account-checker`. Copy `.env.example` to `.env` and set your API keys and local preferences there.
+live outside this checkout, in `~/.local/share/browser-session-autohealer` and
+`~/.config/browser-session-autohealer`. Copy `.env.example` to `.env` and set your API keys and local preferences there.
 The app, CLI, and bootstrap load `.env`; existing process environment variables
 take precedence. `.env` is ignored by Git and should have permissions `0600`.
 Personas, account bindings, browser state, and generated credentials stay in the
@@ -33,11 +33,11 @@ uv run plain accounts worker
 ```
 
 Open <http://127.0.0.1:8421>. The local admin email is
-`local@account-checker.test`; its generated password is in the private
+`local@browser-session-autohealer.test`; its generated password is in the private
 `admin-password` file. This prototype binds to loopback and is not configured
 for remote deployment.
 
-The separate `account-checker-browser:dev` image extends the existing abx-dl
+The separate `browser-session-autohealer-browser:dev` image extends the existing abx-dl
 image, adding pinned browser-harness. It reuses that image's Chrome binary and
 `chrome_utils.js`. **No upstream image or sibling repository is modified.**
 Its Chrome launcher preserves native logs and applies a narrow CPU compatibility
@@ -47,7 +47,7 @@ guard for Linux ARM64 hosts with SME but no SVE; see
 Configure the local provider with:
 
 ```json
-{"runtime": "docker", "image": "account-checker-browser:dev"}
+{"runtime": "docker", "image": "browser-session-autohealer-browser:dev"}
 ```
 
 Create a persona, add a site account, then write an access check in plain English.

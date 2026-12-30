@@ -98,7 +98,7 @@ const chrome = require(v.helper);
 })().catch(e=>{console.error(e.name);process.exitCode=1});
 """
     _, _, env, _ = host_browser_invocation('alive', run)
-    document = {**request, 'helper': env['ACCOUNT_CHECKER_CHROME_HELPER'],
+    document = {**request, 'helper': env['BROWSER_SESSION_AUTOHEALER_CHROME_HELPER'],
         'probe_url': os.environ.get('SESSION_IP_PROBE_URL', 'https://api64.ipify.org?format=json')}
     result = subprocess.run(['node', '-e', script], input=json.dumps(document), text=True,
         capture_output=True, timeout=30, check=False, env=env)

@@ -248,9 +248,9 @@ contains references. Host disk encryption, restricted service identities, backup
 access control, and deliberate retention apply to all three.
 
 Proposed standalone paths follow XDG: configuration under
-`$XDG_CONFIG_HOME/account-checker`, DB/incidents under
-`$XDG_STATE_HOME/account-checker`, disposable model caches under
-`$XDG_CACHE_HOME/account-checker`. Container deployments use an explicitly
+`$XDG_CONFIG_HOME/browser-session-autohealer`, DB/incidents under
+`$XDG_STATE_HOME/browser-session-autohealer`, disposable model caches under
+`$XDG_CACHE_HOME/browser-session-autohealer`. Container deployments use an explicitly
 mounted state root. The app owns a durable persona filesystem, for example
 `personas/<uuid>/revisions/<revision-id>/manifest.json`, native-profile artifacts,
 and encrypted portable-state artifacts. Mutable forks live under

@@ -8,7 +8,7 @@ import pytest
 
 from app.core.models import Persona
 
-ORIGIN = os.environ.get('ACCOUNT_CHECKER_TEST_ORIGIN', 'http://127.0.0.1:8421')
+ORIGIN = os.environ.get('BROWSER_SESSION_AUTOHEALER_TEST_ORIGIN', 'http://127.0.0.1:8421')
 
 
 def test_short_autofill_facts_do_not_corrupt_browser_identifiers():

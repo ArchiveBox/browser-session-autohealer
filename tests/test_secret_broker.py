@@ -14,10 +14,10 @@ from app.core.recovery.config import Unavailable, load
 from app.core.recovery.sources import imap_connection, resolve
 
 
-def deliver(subject, body, sender="security@account-checker.test"):
+def deliver(subject, body, sender="security@browser-session-autohealer.test"):
     msg = EmailMessage()
     msg["From"] = sender
-    msg["To"] = "researcher@account-checker.test"
+    msg["To"] = "researcher@browser-session-autohealer.test"
     msg["Subject"] = subject
     msg.set_content(body)
     with smtplib.SMTP("127.0.0.1", 54025, timeout=10) as smtp:
@@ -25,11 +25,11 @@ def deliver(subject, body, sender="security@account-checker.test"):
 
 
 def mailbox_case():
-    subject = "Account checker verification " + secrets.token_hex(8)
+    subject = "Browser Session Autohealer verification " + secrets.token_hex(8)
     field = {
         "source": "imap",
-        "recipient": "researcher@account-checker.test",
-        "senders": ["security@account-checker.test"],
+        "recipient": "researcher@browser-session-autohealer.test",
+        "senders": ["security@browser-session-autohealer.test"],
         "subject": subject,
     }
     since = datetime.now(UTC) - timedelta(seconds=2)
@@ -57,23 +57,23 @@ def test_placeholder_contract_and_single_use(tmp_path):
     deliver(subject, f"Your verification code is {code}.")
     broker = Broker(
         load(),
-        {"origins": ["https://account-checker.test"], "fields": {"email_code": field}},
+        {"origins": ["https://browser-session-autohealer.test"], "fields": {"email_code": field}},
         tmp_path,
         since=since,
     )
     placeholder = broker.request("email_code")
     assert placeholder["placeholder"].startswith("{{secret:")
     assert code not in json.dumps(placeholder)
-    value = broker.consume(placeholder["placeholder"], "https://account-checker.test")
+    value = broker.consume(placeholder["placeholder"], "https://browser-session-autohealer.test")
     assert hmac.compare_digest(value, code), "Placeholder resolved to the wrong code"
     with pytest.raises(Unavailable, match="expired or already used"):
-        broker.consume(placeholder["placeholder"], "https://account-checker.test")
+        broker.consume(placeholder["placeholder"], "https://browser-session-autohealer.test")
     assert code not in (tmp_path / "secret-events.jsonl").read_text()
     # New broker processes cannot consume the same message again.
     second = Broker(load(), broker.binding, tmp_path, since=since)
     another = second.request("email_code")["placeholder"]
     with pytest.raises(Unavailable, match="already used"):
-        second.consume(another, "https://account-checker.test")
+        second.consume(another, "https://browser-session-autohealer.test")
 
 
 def test_wrong_origin_and_ambiguous_messages_are_rejected(tmp_path):
@@ -82,28 +82,28 @@ def test_wrong_origin_and_ambiguous_messages_are_rejected(tmp_path):
     deliver(subject, "Your verification code is 814362.")
     broker = Broker(
         load(),
-        {"origins": ["https://account-checker.test"], "fields": {"email_code": field}},
+        {"origins": ["https://browser-session-autohealer.test"], "fields": {"email_code": field}},
         tmp_path,
         since=since,
     )
     placeholder = broker.request("email_code")["placeholder"]
     with pytest.raises(Unavailable, match="destination"):
-        broker.consume(placeholder, "https://account-checker.test.attacker.invalid")
+        broker.consume(placeholder, "https://browser-session-autohealer.test.attacker.invalid")
     with pytest.raises(Unavailable, match="More than one"):
-        broker.consume(placeholder, "https://account-checker.test")
+        broker.consume(placeholder, "https://browser-session-autohealer.test")
 
 
 def test_wrong_sender_stale_mail_and_unapproved_link_are_rejected():
     subject, field, since = mailbox_case()
-    deliver(subject, "Your verification code is 981264.", "unrelated@account-checker.test")
+    deliver(subject, "Your verification code is 981264.", "unrelated@browser-session-autohealer.test")
     with pytest.raises(Unavailable, match="No fresh"):
         resolve(load(), field, since)
     deliver(subject, "Your verification code is 719348.")
     with pytest.raises(Unavailable, match="No fresh"):
         resolve(load(), field, datetime.now(UTC) + timedelta(seconds=2))
-    link_field = {**field, "kind": "link", "origins": ["https://account-checker.test"]}
+    link_field = {**field, "kind": "link", "origins": ["https://browser-session-autohealer.test"]}
     subject2, _, since2 = mailbox_case()
     link_field["subject"] = subject2
-    deliver(subject2, "Verify: https://account-checker.test.attacker.invalid/?token=private")
+    deliver(subject2, "Verify: https://browser-session-autohealer.test.attacker.invalid/?token=private")
     with pytest.raises(Unavailable, match="No fresh"):
         resolve(load(), link_field, since2)

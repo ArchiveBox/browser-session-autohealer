@@ -6,17 +6,17 @@ from dotenv import load_dotenv as _load_dotenv
 _load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 APP_CONFIG_DIR = Path(
-    os.environ.get("ACCOUNT_CHECKER_CONFIG", "~/.config/account-checker")
+    os.environ.get("BROWSER_SESSION_AUTOHEALER_CONFIG", "~/.config/browser-session-autohealer")
 ).expanduser()
 APP_DATA_DIR = Path(
-    os.environ.get("ACCOUNT_CHECKER_DATA", "~/.local/share/account-checker")
+    os.environ.get("BROWSER_SESSION_AUTOHEALER_DATA", "~/.local/share/browser-session-autohealer")
 ).expanduser()
 URLS_ROUTER = "app.urls.AppRouter"
-TIME_ZONE = os.environ.get("ACCOUNT_CHECKER_TIME_ZONE", "UTC")
-DEBUG = os.environ.get("ACCOUNT_CHECKER_DEBUG", "false").lower() == "true"
+TIME_ZONE = os.environ.get("BROWSER_SESSION_AUTOHEALER_TIME_ZONE", "UTC")
+DEBUG = os.environ.get("BROWSER_SESSION_AUTOHEALER_DEBUG", "false").lower() == "true"
 SECRET_KEY = (APP_CONFIG_DIR / "secret-key").read_text().strip()
 POSTGRES_URL = (
-    os.environ.get("ACCOUNT_CHECKER_DATABASE_URL")
+    os.environ.get("BROWSER_SESSION_AUTOHEALER_DATABASE_URL")
     or (APP_CONFIG_DIR / "database-url").read_text().strip()
 )
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]

@@ -8,7 +8,7 @@ import maxminddb
 
 
 def test_startup_downloads_and_reuses_city_database(tmp_path):
-    env = {**os.environ, 'ACCOUNT_CHECKER_DATA': str(tmp_path), 'MAXMIND_CITY_DB': ''}
+    env = {**os.environ, 'BROWSER_SESSION_AUTOHEALER_DATA': str(tmp_path), 'MAXMIND_CITY_DB': ''}
     def start():
         result = subprocess.run(['uv', 'run', 'plain', 'preflight'], env=env,
                                 text=True, capture_output=True, timeout=180, check=False)

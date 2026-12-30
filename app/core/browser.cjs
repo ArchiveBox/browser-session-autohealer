@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
-const chrome = require(process.env.ACCOUNT_CHECKER_CHROME_HELPER);
+const chrome = require(process.env.BROWSER_SESSION_AUTOHEALER_CHROME_HELPER);
 const puppeteer = chrome.resolvePuppeteerModule();
 const {environment,capture} = require('./browser_state.cjs');
 
@@ -48,17 +48,17 @@ async function configure(page, settings, state) {
     const saved = origins.find(o => o.origin === location.origin);
     if (!saved) return;
     // Restore only once in each tab, before the site's JavaScript runs.
-    if (!sessionStorage.getItem('__account_checker_restored')) {
+    if (!sessionStorage.getItem('__browser_session_autohealer_restored')) {
       if (saved.sessionStorage) {
         sessionStorage.clear();
         for (const [k,v] of Object.entries(saved.sessionStorage)) sessionStorage.setItem(k,v);
       }
-      sessionStorage.setItem('__account_checker_restored', '1');
+      sessionStorage.setItem('__browser_session_autohealer_restored', '1');
     }
-    if (saved.localStorage && !sessionStorage.getItem('__account_checker_local_restored')) {
+    if (saved.localStorage && !sessionStorage.getItem('__browser_session_autohealer_local_restored')) {
       localStorage.clear();
       for (const [k,v] of Object.entries(saved.localStorage)) localStorage.setItem(k,v);
-      sessionStorage.setItem('__account_checker_local_restored','1');
+      sessionStorage.setItem('__browser_session_autohealer_local_restored','1');
     }
   }, state.origins || []);
   fs.writeFileSync(path.join(input.work, `settings-${page.target()._targetId}.json`), JSON.stringify({omitted}));
@@ -66,9 +66,9 @@ async function configure(page, settings, state) {
 
 async function main() {
   if (input.action === 'launch') {
-    process.env.ACCOUNT_CHECKER_CHROME_BINARY = input.binary;
-    process.env.ACCOUNT_CHECKER_CHROME_LOG = path.join(input.work, 'chrome.log');
-    const defaults = require(path.join(path.dirname(process.env.ACCOUNT_CHECKER_CHROME_HELPER), 'config.json')).properties;
+    process.env.BROWSER_SESSION_AUTOHEALER_CHROME_BINARY = input.binary;
+    process.env.BROWSER_SESSION_AUTOHEALER_CHROME_LOG = path.join(input.work, 'chrome.log');
+    const defaults = require(path.join(path.dirname(process.env.BROWSER_SESSION_AUTOHEALER_CHROME_HELPER), 'config.json')).properties;
     const launched = await chrome.ensureChromeSession({
       binary: path.join(__dirname, 'chrome-launch.sh'), outputDir: input.work, extensionsDir: path.join(input.work,'extensions'),
       CHROME_HEADLESS: input.headless !== false, CHROME_IS_LOCAL: true,
@@ -250,7 +250,7 @@ async function main() {
         if (!/^https?:/.test(page.url())) continue;
         const origin = await page.evaluate(() => {
           const session = {...sessionStorage};
-          delete session.__account_checker_restored; delete session.__account_checker_local_restored;
+          delete session.__browser_session_autohealer_restored; delete session.__browser_session_autohealer_local_restored;
           return {origin: location.origin, localStorage:{...localStorage},sessionStorage:session};
         });
         // A CDP-only provider cannot refresh every stored data type. Keep

@@ -3,7 +3,7 @@ if(app){
   let ready=app.dataset.ready==='true', target=app.dataset.target;
   const status=document.querySelector('#browser-status'), frame=document.querySelector('#browser-frame');
   async function control(payload){
-    const response=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Account-Checker':'browser-control'},body:JSON.stringify({target,...payload})});
+    const response=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Browser-Session-Autohealer':'browser-control'},body:JSON.stringify({target,...payload})});
     const data=await response.json(); if(!response.ok) throw Error(data.error||'Browser action failed'); return data;
   }
   function perform(payload){control(payload).catch(error=>status.textContent=error.message);}

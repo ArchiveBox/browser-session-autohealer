@@ -49,7 +49,7 @@ def ensure_fix(task, state):
                     'Save a final screenshot. Stop on CAPTCHA, missing credentials, or a rejected secret. '
                     'Do not reset passwords, change account settings, or interact with feed content.',
                 url=task.url, enabled=True, interval_seconds=task.interval_seconds)
-            services.record_definition(fix, 'account-checker:pattern/' + state)
+            services.record_definition(fix, 'browser-session-autohealer:pattern/' + state)
         TaskRule.query.get_or_create(source=task, target=fix, status='failure', state=state)
         TaskRule.query.get_or_create(source=fix, target=task, status='success', state='')
         return fix
