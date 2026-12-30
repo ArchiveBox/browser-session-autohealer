@@ -1,0 +1,113 @@
+.env.example
+  s_eeff9a43a5d551::t_2d60addfdf5388 8-10,12,16-25,33
+Dockerfile.browser
+  s_b5799e2ebf146c::t_0ca59029c59389 9-11,13
+app/assets/browser.js
+  s_b5799e2ebf146c::t_adc8c7d2b3f62d 6
+app/browsers.py
+  s_b5799e2ebf146c::t_d6ccd14ae29c56 58
+app/core/browser.cjs
+  s_b5799e2ebf146c::t_0aaa5bce59d3e4 6,51,56,58,61,69-71,253
+app/core/chrome-launch.sh
+  s_b5799e2ebf146c::t_9df6c1bd200075 3-5,7
+app/core/cli.py
+  s_b5799e2ebf146c::t_97bc8545ec4322 21,23,41
+app/core/importers.py
+  s_b5799e2ebf146c::t_e406bbe5809fe7 40
+app/core/migrations/0004_check_execution_history.py
+  s_b5799e2ebf146c::t_35d840a9e089de 155
+app/core/migrations/0010_default_login_fix.py
+  s_b5799e2ebf146c::t_ee823b745cc512 7
+app/core/providers.py
+  s_b5799e2ebf146c::t_72d93649daba4a 40,49,295,304,335,350
+app/core/recovery/redaction.py
+  s_b5799e2ebf146c::t_36266fdec61d43 14,68-69,104
+app/core/recovery/secret_mcp.py
+  s_b5799e2ebf146c::t_eb664e003adf3d 46,65,67
+app/core/recovery/stagehand.mjs
+  s_b5799e2ebf146c::t_4963867ddf435f 6,38,71
+app/core/tasks.py
+  s_b5799e2ebf146c::t_44e2428de27c17 52
+app/settings.py
+  s_b5799e2ebf146c::t_eaeedbd8aecb53 9,12,15-16,19
+bin/bootstrap.py
+  s_b5799e2ebf146c::t_307b61177e1861 13,32,34,38,44,53,57,59,63,71
+bin/setup_test_mail.py
+  s_b5799e2ebf146c::t_c066ad975df6b1 16,38,54,66
+bin/test_login_recovery.py
+  s_b5799e2ebf146c::t_4a55dd414c9c9d 23,39
+design/browser-session-autohealer-ui.html
+  s_b5799e2ebf146c::t_051acdc8defc7d 173
+docs/architecture.md
+  s_b5799e2ebf146c::t_3b7006578b0f17 251-253
+docs/browser-stability.md
+  s_b5799e2ebf146c::t_e60e553029cfd2 44
+docs/development.md
+  s_b5799e2ebf146c::t_96fc46301517b3 16-17,36,40,50
+docs/login-recovery.md
+  s_b5799e2ebf146c::t_7dfc8035a488b1 30,66,72
+docs/sessions.md
+  s_b5799e2ebf146c::t_12fbcf185649b4 181
+docs/ui-contract.md
+  s_b5799e2ebf146c::t_d00330e09f3474 6
+tests/conftest.py
+  s_b5799e2ebf146c::t_7f7d9f8a448cf1 12,20
+tests/test_chrome_cpu_guard.py
+  s_b5799e2ebf146c::t_a56b30399cbbf2 9,13
+tests/test_fixes_lineage.py
+  s_b5799e2ebf146c::t_9cc30d39b98db8 86
+tests/test_generic_cdp.py
+  s_b5799e2ebf146c::t_0042925f735bee 36
+tests/test_geoip_download.py
+  s_b5799e2ebf146c::t_bf0450e05f019c 11
+tests/test_harness_learning.py
+  s_b5799e2ebf146c::t_b93add5c5300aa 10
+tests/test_health_ui.py
+  s_b5799e2ebf146c::t_7647aa70026761 16
+tests/test_live.py
+  s_b5799e2ebf146c::t_6bce5f3bac194c 19-20,51
+tests/test_live_x_import.py
+  s_b5799e2ebf146c::t_321ed3357f46ee 12
+tests/test_login_recovery.py
+  s_b5799e2ebf146c::t_b70c5ed7bde7f6 13,39
+tests/test_onepassword_binding.py
+  s_b5799e2ebf146c::t_5846dda6888226 17,29,50
+tests/test_opencode_embed.py
+  s_b5799e2ebf146c::t_c8ea7316be1388 81,83,86
+tests/test_persona_setup.py
+  s_b5799e2ebf146c::t_c039556f37ab14 11
+tests/test_researcher_results.py
+  s_b5799e2ebf146c::t_42570239c3209a 11-12,14
+tests/test_secret_broker.py
+  s_b5799e2ebf146c::t_6beae13a167360 17,20,28,31-32,60,67,70,76,85,91,93,98,104,107
+tests/test_session_handoff.py
+  s_b5799e2ebf146c::t_6b7d1a58b14307 71
+tests/test_session_locations.py
+  s_b5799e2ebf146c::t_63fc18a48d980f 101
+tests/test_twocaptcha_live.py
+  s_b5799e2ebf146c::t_bf3cd8c555239c 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a840b9efb5018d397418fd2ac65cef69c06e63f7",
+  "prompts": {},
+  "sessions": {
+    "s_b5799e2ebf146c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c558-f57d-7eb2-98a7-496d34cdbdac",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_eeff9a43a5d551": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b9b3-db92-77c2-951e-24d23c5317cb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
